@@ -6,701 +6,469 @@
   <meta name="description" content="Vidrios & Aluminios Premium — Fabricación e instalación de ventanas, canceles, domos, fachadas y vidrio templado en México. Cotización sin compromiso." />
   <title>Vidrios & Aluminios Premium | Fabricación e Instalación Profesional</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- AOS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            navy: '#1a2332',
-            'navy-light': '#243347',
-            'navy-dark': '#111928',
-            gold: '#c8a951',
-            'gold-light': '#d9bf7a',
-            'gold-dark': '#a88935',
-            neutral: '#f4f4f4',
-            'text-main': '#2d2d2d',
+            navy: '#1a2332', 'navy-light': '#243347', 'navy-dark': '#111928',
+            gold: '#c8a951', 'gold-light': '#d9bf7a', 'gold-dark': '#a88935',
+            neutral: '#f4f4f4', 'text-main': '#2d2d2d',
           },
-          fontFamily: {
-            heading: ['Montserrat', 'sans-serif'],
-            body: ['Inter', 'sans-serif'],
-          },
+          fontFamily: { heading: ['Montserrat','sans-serif'], body: ['Inter','sans-serif'] },
         },
       },
     };
   </script>
 
   <style>
-    /* ===== BASE ===== */
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', sans-serif;
       color: #2d2d2d;
-      background: #ffffff;
+      background: #fff;
       overflow-x: hidden;
     }
 
-    /* ===== SCROLLBAR ===== */
-    ::-webkit-scrollbar { width: 6px; }
+    /* bottom-nav padding on mobile */
+    @media (max-width: 1023px) {
+      body { padding-bottom: 70px; }
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: #1a2332; }
     ::-webkit-scrollbar-thumb { background: #c8a951; border-radius: 3px; }
 
-    /* ===== NAVBAR ===== */
+    /* ---- NAVBAR ---- */
     #navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      transition: all 0.4s ease;
-      padding: 1.25rem 0;
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000; transition: all 0.4s ease; padding: 1.25rem 0;
     }
     #navbar.scrolled {
-      background: #1a2332;
-      padding: 0.75rem 0;
+      background: #1a2332; padding: 0.75rem 0;
       box-shadow: 0 4px 30px rgba(0,0,0,0.4);
     }
     #navbar.not-scrolled { background: transparent; }
 
     .nav-link {
       position: relative;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      font-size: 0.875rem;
-      letter-spacing: 0.04em;
-      color: rgba(255,255,255,0.85);
-      transition: color 0.3s;
-      text-transform: uppercase;
+      font-family: 'Inter', sans-serif; font-weight: 500;
+      font-size: 0.875rem; letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.85); transition: color 0.3s;
+      text-transform: uppercase; text-decoration: none;
     }
     .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -4px; left: 0;
-      width: 0; height: 2px;
-      background: #c8a951;
-      transition: width 0.3s ease;
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: #c8a951; transition: width 0.3s;
     }
     .nav-link:hover { color: #c8a951; }
     .nav-link:hover::after { width: 100%; }
 
-    /* ===== HERO ===== */
-    #hero {
+    /* ---- BOTTOM NAV (mobile) ---- */
+    #bottom-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+      background: #1a2332;
+      border-top: 1px solid rgba(200,169,81,0.2);
+      height: 64px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.35);
+    }
+    @media (max-width: 1023px) { #bottom-nav { display: flex; } }
+
+    .bnav-link {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; text-decoration: none; padding: 6px 2px;
+      color: rgba(255,255,255,0.5); transition: color 0.25s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bnav-link i { font-size: 1.15rem; transition: transform 0.25s; }
+    .bnav-link span {
+      font-family: 'Inter', sans-serif; font-size: 0.6rem;
+      font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .bnav-link.active, .bnav-link:active {
+      color: #c8a951;
+    }
+    .bnav-link.active i { transform: scale(1.15); }
+
+    /* ---- HERO ---- */
+    #inicio {
       min-height: 100vh;
       background-image:
-        linear-gradient(to bottom right, rgba(17,25,40,0.88) 0%, rgba(26,35,50,0.75) 60%, rgba(17,25,40,0.85) 100%),
-        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=85&auto=format&fit=crop');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      display: flex;
-      align-items: center;
-      position: relative;
+        linear-gradient(to bottom right, rgba(17,25,40,0.9) 0%, rgba(26,35,50,0.78) 55%, rgba(17,25,40,0.88) 100%),
+        url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1920&q=85&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      display: flex; align-items: center; position: relative;
+      padding-top: 5rem;
     }
-    #hero::after {
-      content: '';
-      position: absolute;
-      bottom: -2px; left: 0; right: 0;
-      height: 120px;
-      background: #ffffff;
-      clip-path: polygon(0 60%, 100% 0%, 100% 100%, 0% 100%);
+    /* disable fixed attachment on mobile (iOS bug) */
+    @media (min-width: 1024px) { #inicio { background-attachment: fixed; } }
+
+    #inicio::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 100px; background: #fff;
+      clip-path: polygon(0 65%, 100% 0%, 100% 100%, 0% 100%);
     }
 
     .badge-trust {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(200,169,81,0.35);
-      backdrop-filter: blur(8px);
-      border-radius: 50px;
-      padding: 0.45rem 1rem;
-      font-size: 0.8rem;
-      font-weight: 500;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(200,169,81,0.35);
+      backdrop-filter: blur(8px); border-radius: 50px;
+      padding: 0.45rem 1rem; font-size: 0.8rem; font-weight: 500;
       color: rgba(255,255,255,0.9);
     }
     .badge-trust i { color: #c8a951; font-size: 0.75rem; }
+    @media (max-width: 480px) {
+      .badge-trust { font-size: 0.72rem; padding: 0.35rem 0.7rem; }
+    }
 
-    /* ===== SECTION TITLES ===== */
+    /* ---- SECTION TITLES ---- */
     .section-label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #c8a951;
+      font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: #c8a951;
     }
     .section-title {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      color: #1a2332;
-      line-height: 1.15;
-    }
-    .gold-line {
-      display: block;
-      width: 60px;
-      height: 3px;
-      background: linear-gradient(90deg, #c8a951, #d9bf7a);
-      border-radius: 2px;
-      margin-top: 0.75rem;
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      color: #1a2332; line-height: 1.15;
     }
     .gold-line-center {
-      display: block;
-      width: 60px;
-      height: 3px;
+      display: block; width: 60px; height: 3px;
       background: linear-gradient(90deg, #c8a951, #d9bf7a);
-      border-radius: 2px;
-      margin: 0.75rem auto 0;
+      border-radius: 2px; margin: 0.75rem auto 0;
     }
 
-    /* ===== SERVICE CARDS ===== */
+    /* ---- SERVICE CARDS ---- */
     .service-card {
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.7); backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(200,169,81,0.15);
-      border-radius: 16px;
-      padding: 2rem 1.5rem;
-      transition: all 0.35s ease;
-      position: relative;
-      overflow: hidden;
+      border: 1px solid rgba(200,169,81,0.15); border-radius: 16px;
+      padding: 2rem 1.5rem; transition: all 0.35s ease; position: relative; overflow: hidden;
     }
     .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #c8a951, transparent);
-      opacity: 0;
-      transition: opacity 0.35s;
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #c8a951, transparent); opacity: 0; transition: opacity 0.35s;
     }
     .service-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 24px 60px rgba(26,35,50,0.15);
-      border-color: rgba(200,169,81,0.5);
-      background: rgba(255,255,255,0.95);
+      transform: translateY(-8px); box-shadow: 0 24px 60px rgba(26,35,50,0.15);
+      border-color: rgba(200,169,81,0.5); background: rgba(255,255,255,0.95);
     }
     .service-card:hover::before { opacity: 1; }
-
     .service-icon {
-      width: 64px; height: 64px;
-      border-radius: 16px;
+      width: 64px; height: 64px; border-radius: 16px;
       background: linear-gradient(135deg, #1a2332, #243347);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1.25rem;
-      transition: transform 0.3s;
+      margin-bottom: 1.25rem; transition: transform 0.3s;
     }
     .service-card:hover .service-icon { transform: scale(1.1) rotate(-3deg); }
     .service-icon i { color: #c8a951; font-size: 1.5rem; }
 
-    /* ===== USP SECTION ===== */
-    #usp {
-      background: linear-gradient(135deg, #1a2332 0%, #111928 100%);
-      clip-path: polygon(0 60px, 100% 0, 100% calc(100% - 60px), 0 100%);
-      padding: 8rem 0;
-      position: relative;
-    }
-
-    .usp-card {
-      text-align: center;
-      padding: 2rem 1rem;
-      position: relative;
-    }
+    /* ---- USP ---- */
+    .usp-card { text-align: center; padding: 2rem 1rem; }
     .usp-icon-wrap {
-      width: 80px; height: 80px;
-      border-radius: 50%;
-      border: 2px solid rgba(200,169,81,0.3);
-      background: rgba(200,169,81,0.06);
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 2px solid rgba(200,169,81,0.3); background: rgba(200,169,81,0.06);
       display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1.25rem;
-      transition: all 0.3s;
+      margin: 0 auto 1.25rem; transition: all 0.3s;
     }
     .usp-card:hover .usp-icon-wrap {
-      border-color: #c8a951;
-      background: rgba(200,169,81,0.12);
-      transform: scale(1.08);
+      border-color: #c8a951; background: rgba(200,169,81,0.12); transform: scale(1.08);
     }
     .usp-icon-wrap i { color: #c8a951; font-size: 1.875rem; }
 
-    /* ===== GALLERY ===== */
+    /* ---- GALLERY ---- */
     .gallery-filter-btn {
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.6rem 1.5rem;
-      border-radius: 50px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: all 0.3s;
-      color: #1a2332;
-      background: #f4f4f4;
+      font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 0.6rem 1.5rem;
+      border-radius: 50px; border: 2px solid transparent; cursor: pointer;
+      transition: all 0.3s; color: #1a2332; background: #f4f4f4;
     }
-    .gallery-filter-btn.active,
-    .gallery-filter-btn:hover {
-      background: #1a2332;
-      color: #c8a951;
-      border-color: #c8a951;
+    .gallery-filter-btn.active, .gallery-filter-btn:hover {
+      background: #1a2332; color: #c8a951; border-color: #c8a951;
     }
-
     .gallery-item {
-      position: relative;
-      overflow: hidden;
-      border-radius: 12px;
-      aspect-ratio: 4/3;
-      cursor: pointer;
+      position: relative; overflow: hidden; border-radius: 12px;
+      aspect-ratio: 4/3; cursor: pointer;
     }
     .gallery-item img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
     }
     .gallery-item:hover img { transform: scale(1.08); }
     .gallery-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(to top, rgba(17,25,40,0.85) 0%, transparent 60%);
-      opacity: 0;
-      transition: opacity 0.35s;
-      display: flex; align-items: flex-end;
-      padding: 1.25rem;
+      opacity: 0; transition: opacity 0.35s;
+      display: flex; align-items: flex-end; padding: 1.25rem;
     }
     .gallery-item:hover .gallery-overlay { opacity: 1; }
-    .gallery-item.hidden {
-      display: none;
-    }
-    .gallery-item.fade-in {
-      animation: fadeInGallery 0.4s ease forwards;
-    }
+    .gallery-item.hidden { display: none; }
+    .gallery-item.fade-in { animation: fadeInGallery 0.4s ease forwards; }
     @keyframes fadeInGallery {
       from { opacity: 0; transform: scale(0.96); }
       to   { opacity: 1; transform: scale(1); }
     }
 
-    /* ===== TESTIMONIALS ===== */
+    /* ---- TESTIMONIALS ---- */
     .testimonial-card {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 2.5rem 2rem 2rem;
-      box-shadow: 0 8px 40px rgba(26,35,50,0.08);
-      border: 1px solid rgba(200,169,81,0.12);
-      position: relative;
-      transition: box-shadow 0.3s, transform 0.3s;
+      background: #fff; border-radius: 20px; padding: 2.5rem 2rem 2rem;
+      box-shadow: 0 8px 40px rgba(26,35,50,0.08); border: 1px solid rgba(200,169,81,0.12);
+      position: relative; transition: box-shadow 0.3s, transform 0.3s;
     }
-    .testimonial-card:hover {
-      box-shadow: 0 20px 60px rgba(26,35,50,0.14);
-      transform: translateY(-4px);
-    }
+    .testimonial-card:hover { box-shadow: 0 20px 60px rgba(26,35,50,0.14); transform: translateY(-4px); }
     .quote-icon {
-      font-size: 4rem;
-      line-height: 1;
-      color: #c8a951;
-      opacity: 0.2;
-      font-family: Georgia, serif;
-      position: absolute;
-      top: 1rem; left: 1.75rem;
+      font-size: 4rem; line-height: 1; color: #c8a951; opacity: 0.2;
+      font-family: Georgia, serif; position: absolute; top: 1rem; left: 1.75rem;
     }
 
-    /* ===== STATS ===== */
+    /* ---- STATS ---- */
     #stats {
-      background:
-        linear-gradient(135deg, rgba(26,35,50,0.97) 0%, rgba(17,25,40,0.97) 100%),
+      background: linear-gradient(135deg, rgba(26,35,50,0.97) 0%, rgba(17,25,40,0.97) 100%),
         url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=60&auto=format&fit=crop');
-      background-size: cover;
-      background-position: center;
-      position: relative;
+      background-size: cover; background-position: center; position: relative;
     }
     #stats::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle at 25% 50%, rgba(200,169,81,0.06) 0%, transparent 60%),
-                        radial-gradient(circle at 75% 50%, rgba(200,169,81,0.04) 0%, transparent 60%);
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 25% 50%, rgba(200,169,81,0.06) 0%, transparent 60%),
+        radial-gradient(circle at 75% 50%, rgba(200,169,81,0.04) 0%, transparent 60%);
     }
-
     .stat-number {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2.5rem, 5vw, 3.75rem);
-      color: #c8a951;
-      line-height: 1;
-      display: block;
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 3.75rem); color: #c8a951; line-height: 1; display: block;
     }
 
-    /* ===== CONTACT ===== */
+    /* ---- CONTACT FORM ---- */
     .form-group { position: relative; }
     .form-input {
-      width: 100%;
-      padding: 0.875rem 1.125rem;
-      border: 2px solid #e5e7eb;
-      border-radius: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      color: #2d2d2d;
-      background: #ffffff;
-      transition: border-color 0.3s, box-shadow 0.3s;
-      outline: none;
+      width: 100%; padding: 0.875rem 1.125rem;
+      border: 2px solid #e5e7eb; border-radius: 10px;
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; color: #2d2d2d;
+      background: #fff; transition: border-color 0.3s, box-shadow 0.3s; outline: none;
     }
-    .form-input:focus {
-      border-color: #c8a951;
-      box-shadow: 0 0 0 3px rgba(200,169,81,0.12);
-    }
+    .form-input:focus { border-color: #c8a951; box-shadow: 0 0 0 3px rgba(200,169,81,0.12); }
     .form-input.error { border-color: #ef4444; }
     .form-label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #6b7280;
-      margin-bottom: 0.4rem;
+      display: block; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #6b7280; margin-bottom: 0.4rem;
     }
-    .error-msg {
-      font-size: 0.75rem;
-      color: #ef4444;
-      margin-top: 0.25rem;
-      display: none;
-    }
+    .error-msg { font-size: 0.75rem; color: #ef4444; margin-top: 0.25rem; display: none; }
     .error-msg.show { display: block; }
-
     .contact-info-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .contact-info-item:last-child { border-bottom: none; }
     .contact-info-item .icon-wrap {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      background: rgba(200,169,81,0.12);
-      border: 1px solid rgba(200,169,81,0.25);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(200,169,81,0.12); border: 1px solid rgba(200,169,81,0.25);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .contact-info-item .icon-wrap i { color: #c8a951; }
 
-    /* ===== BUTTONS ===== */
+    /* ---- BUTTONS ---- */
     .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, #c8a951, #d9bf7a);
-      color: #1a2332;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 0.875rem;
-      letter-spacing: 0.05em;
-      padding: 0.875rem 2rem;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s ease;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, #c8a951, #d9bf7a); color: #1a2332;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.875rem;
+      letter-spacing: 0.05em; padding: 0.875rem 2rem; border-radius: 50px;
+      border: none; cursor: pointer; text-decoration: none; transition: all 0.3s;
       box-shadow: 0 4px 20px rgba(200,169,81,0.3);
     }
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(200,169,81,0.45);
-      background: linear-gradient(135deg, #d9bf7a, #c8a951);
-    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,169,81,0.45); }
     .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: transparent;
-      color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 0.875rem;
-      letter-spacing: 0.05em;
-      padding: 0.875rem 2rem;
-      border-radius: 50px;
-      border: 2px solid rgba(255,255,255,0.5);
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s ease;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: #fff;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.875rem;
+      letter-spacing: 0.05em; padding: 0.875rem 2rem; border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.5); cursor: pointer; text-decoration: none; transition: all 0.3s;
     }
-    .btn-outline:hover {
-      border-color: #c8a951;
-      color: #c8a951;
-      transform: translateY(-2px);
-    }
+    .btn-outline:hover { border-color: #c8a951; color: #c8a951; transform: translateY(-2px); }
     .btn-navy {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #1a2332;
-      color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 0.875rem;
-      letter-spacing: 0.05em;
-      padding: 0.875rem 2rem;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s ease;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #1a2332; color: #fff;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.875rem;
+      letter-spacing: 0.05em; padding: 0.875rem 2rem; border-radius: 50px;
+      border: none; cursor: pointer; text-decoration: none; transition: all 0.3s;
     }
-    .btn-navy:hover {
-      background: #243347;
-      transform: translateY(-2px);
-    }
+    .btn-navy:hover { background: #243347; transform: translateY(-2px); }
 
-    /* ===== WHATSAPP FLOAT ===== */
+    /* ---- WHATSAPP FLOAT ---- */
     #whatsapp-float {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      z-index: 999;
-      width: 60px; height: 60px;
-      background: #25d366;
-      border-radius: 50%;
+      position: fixed; bottom: 2rem; right: 1.5rem; z-index: 999;
+      width: 56px; height: 56px; background: #25d366; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 30px rgba(37,211,102,0.4);
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s;
-      animation: pulse-wa 2s infinite;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.4); cursor: pointer;
+      text-decoration: none; transition: all 0.3s; animation: pulse-wa 2s infinite;
     }
-    #whatsapp-float:hover {
-      transform: scale(1.1);
-      box-shadow: 0 12px 40px rgba(37,211,102,0.55);
-      animation: none;
+    /* on mobile push it up above bottom nav */
+    @media (max-width: 1023px) {
+      #whatsapp-float { bottom: 78px; right: 1rem; width: 50px; height: 50px; }
+      #scroll-top     { bottom: 78px; right: 4rem; }
     }
-    #whatsapp-float i { color: #fff; font-size: 1.75rem; }
+    #whatsapp-float:hover { transform: scale(1.1); animation: none; box-shadow: 0 12px 40px rgba(37,211,102,0.55); }
+    #whatsapp-float i { color: #fff; font-size: 1.6rem; }
     @keyframes pulse-wa {
-      0%, 100% { box-shadow: 0 8px 30px rgba(37,211,102,0.4); }
-      50%       { box-shadow: 0 8px 50px rgba(37,211,102,0.65), 0 0 0 10px rgba(37,211,102,0.08); }
+      0%,100% { box-shadow: 0 8px 30px rgba(37,211,102,0.4); }
+      50%      { box-shadow: 0 8px 50px rgba(37,211,102,0.65), 0 0 0 10px rgba(37,211,102,0.08); }
     }
 
-    /* ===== HAMBURGER ===== */
-    .hamburger { cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 4px; }
-    .hamburger span {
-      display: block;
-      width: 24px; height: 2px;
-      background: #ffffff;
-      border-radius: 2px;
-      transition: all 0.3s ease;
-      transform-origin: center;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    #mobile-menu {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(17,25,40,0.98);
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2rem;
-      transform: translateX(100%);
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    #mobile-menu.open { transform: translateX(0); }
-    .mobile-link {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 1.5rem;
-      color: rgba(255,255,255,0.85);
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      transition: color 0.3s;
-    }
-    .mobile-link:hover { color: #c8a951; }
-
-    /* ===== FOOTER ===== */
-    #footer {
-      background: #111928;
-      color: rgba(255,255,255,0.7);
-    }
-    .footer-link {
-      color: rgba(255,255,255,0.6);
-      text-decoration: none;
-      font-size: 0.875rem;
-      transition: color 0.3s;
-      display: block;
-      padding: 0.2rem 0;
-    }
-    .footer-link:hover { color: #c8a951; }
-    .social-btn {
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      display: flex; align-items: center; justify-content: center;
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      transition: all 0.3s;
-      font-size: 1rem;
-    }
-    .social-btn:hover { background: #c8a951; color: #1a2332; border-color: #c8a951; }
-
-    /* ===== MISC ===== */
-    .section-pad { padding: 6rem 0; }
-    @media (max-width: 768px) { .section-pad { padding: 4rem 0; } }
-
-    .star { color: #c8a951; font-size: 0.9rem; }
-
-    .success-msg {
-      display: none;
-      background: rgba(34,197,94,0.1);
-      border: 1px solid rgba(34,197,94,0.3);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      color: #16a34a;
-      font-weight: 500;
-      font-size: 0.9rem;
-      text-align: center;
-    }
-    .success-msg.show { display: block; }
-
-    /* ===== SCROLL TO TOP ===== */
+    /* ---- SCROLL TOP ---- */
     #scroll-top {
-      position: fixed;
-      bottom: 2rem;
-      right: 5.5rem;
-      z-index: 998;
-      width: 44px; height: 44px;
-      background: rgba(26,35,50,0.9);
-      border: 1px solid rgba(200,169,81,0.3);
-      border-radius: 50%;
+      position: fixed; bottom: 2rem; right: 5.5rem; z-index: 998;
+      width: 44px; height: 44px; background: rgba(26,35,50,0.9);
+      border: 1px solid rgba(200,169,81,0.3); border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      text-decoration: none;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.3s;
-      color: #c8a951;
+      cursor: pointer; text-decoration: none; opacity: 0; pointer-events: none;
+      transition: all 0.3s; color: #c8a951;
     }
     #scroll-top.visible { opacity: 1; pointer-events: all; }
     #scroll-top:hover { background: #1a2332; border-color: #c8a951; transform: translateY(-2px); }
 
-    /* Angled section after USP */
-    .section-angled-top {
-      position: relative;
-      padding-top: 6rem;
+    /* ---- FOOTER ---- */
+    #footer { background: #111928; color: rgba(255,255,255,0.7); }
+    .footer-link {
+      color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.875rem;
+      transition: color 0.3s; display: block; padding: 0.2rem 0;
     }
-    .section-bg-light { background: #f4f4f4; }
+    .footer-link:hover { color: #c8a951; }
+    .social-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7); text-decoration: none; transition: all 0.3s; font-size: 1rem;
+    }
+    .social-btn:hover { background: #c8a951; color: #1a2332; border-color: #c8a951; }
 
-    /* ===== RESPONSIVE TWEAKS ===== */
+    /* ---- MISC ---- */
+    .section-pad { padding: 6rem 0; }
+    @media (max-width: 768px) { .section-pad { padding: 4rem 0; } }
+    .section-bg-light { background: #f4f4f4; }
+    .star { color: #c8a951; font-size: 0.9rem; }
+    .success-msg {
+      display: none; background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.3); border-radius: 10px;
+      padding: 1rem 1.25rem; color: #16a34a; font-weight: 500; font-size: 0.9rem; text-align: center;
+    }
+    .success-msg.show { display: block; }
+
+    /* ---- HERO MOBILE TWEAKS ---- */
+    @media (max-width: 640px) {
+      #inicio { min-height: 100svh; padding-top: 4.5rem; padding-bottom: 5rem; }
+      #inicio h1 { font-size: clamp(1.9rem, 8vw, 2.5rem) !important; }
+      #inicio p  { font-size: 0.9rem !important; }
+      .btn-gold, .btn-outline { padding: 0.75rem 1.5rem !important; font-size: 0.8rem !important; }
+    }
+
+    /* ---- USP clip-path (not on mobile - causes overflow) ---- */
+    @media (min-width: 768px) {
+      #nosotros-usp { clip-path: polygon(0 60px, 100% 0, 100% calc(100% - 60px), 0 100%); padding: 8rem 0; }
+    }
+    @media (max-width: 767px) {
+      #nosotros-usp { padding: 5rem 0 4rem; }
+    }
+
+    /* gallery grid responsive */
     @media (max-width: 480px) {
-      .badge-trust { font-size: 0.72rem; padding: 0.35rem 0.75rem; }
+      #gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- ============================================================
-     NAVBAR
-============================================================ -->
+<!-- ============================================================  NAVBAR  -->
 <nav id="navbar" class="not-scrolled">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between">
 
       <!-- Logo -->
-      <a href="#inicio" class="flex items-center gap-3 group" style="text-decoration:none;">
-        <div style="width:42px;height:42px;background:linear-gradient(135deg,#c8a951,#d9bf7a);border-radius:10px;display:flex;align-items:center;justify-content:center;transition:transform 0.3s;" class="group-hover:scale-110">
-          <i class="fa-solid fa-layer-group" style="color:#1a2332;font-size:1.1rem;"></i>
+      <a href="#inicio" style="text-decoration:none;display:flex;align-items:center;gap:0.75rem;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,#c8a951,#d9bf7a);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <i class="fa-solid fa-layer-group" style="color:#1a2332;font-size:1.05rem;"></i>
         </div>
         <div>
-          <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1rem;color:#ffffff;display:block;line-height:1.1;">Vidrios & Aluminios</span>
-          <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.7rem;color:#c8a951;letter-spacing:0.15em;text-transform:uppercase;">Premium</span>
+          <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:0.95rem;color:#fff;display:block;line-height:1.1;">Vidrios &amp; Aluminios</span>
+          <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.65rem;color:#c8a951;letter-spacing:0.15em;text-transform:uppercase;">Premium</span>
         </div>
       </a>
 
-      <!-- Desktop Nav -->
-      <div class="hidden lg:flex items-center gap-8">
-        <a href="#inicio" class="nav-link">Inicio</a>
+      <!-- Desktop nav links (lg+) -->
+      <div class="hidden lg:flex items-center gap-7">
+        <a href="#inicio"    class="nav-link">Inicio</a>
         <a href="#servicios" class="nav-link">Servicios</a>
-        <a href="#galeria" class="nav-link">Galería</a>
-        <a href="#nosotros" class="nav-link">Nosotros</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
+        <a href="#galeria"   class="nav-link">Galería</a>
+        <a href="#nosotros"  class="nav-link">Nosotros</a>
+        <a href="#contacto"  class="nav-link">Contacto</a>
       </div>
 
-      <!-- CTA + Hamburger -->
-      <div class="flex items-center gap-4">
-        <a href="#contacto" class="btn-gold hidden sm:inline-flex" style="padding:0.625rem 1.5rem;font-size:0.8rem;">
-          <i class="fa-solid fa-file-invoice-dollar"></i>
-          Solicitar Cotización
-        </a>
-        <button class="hamburger lg:hidden" id="hamburger" aria-label="Menú">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <!-- CTA (always visible on sm+) -->
+      <a href="#contacto" class="btn-gold" style="padding:0.6rem 1.25rem;font-size:0.78rem;white-space:nowrap;">
+        <i class="fa-solid fa-file-invoice-dollar"></i>
+        <span class="hidden sm:inline">Solicitar Cotización</span>
+        <span class="sm:hidden">Cotizar</span>
+      </a>
 
     </div>
   </div>
 </nav>
 
-<!-- Mobile Menu -->
-<div id="mobile-menu">
-  <button id="mobile-close" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.7);font-size:1.5rem;">
-    <i class="fa-solid fa-xmark"></i>
-  </button>
-  <a href="#inicio" class="mobile-link">Inicio</a>
-  <a href="#servicios" class="mobile-link">Servicios</a>
-  <a href="#galeria" class="mobile-link">Galería</a>
-  <a href="#nosotros" class="mobile-link">Nosotros</a>
-  <a href="#contacto" class="mobile-link">Contacto</a>
-  <a href="#contacto" class="btn-gold mt-4">Solicitar Cotización</a>
-</div>
+
+<!-- ============================================================  BOTTOM NAV (mobile/tablet)  -->
+<nav id="bottom-nav">
+  <a href="#inicio"    class="bnav-link active" data-section="inicio">
+    <i class="fa-solid fa-house"></i><span>Inicio</span>
+  </a>
+  <a href="#servicios" class="bnav-link" data-section="servicios">
+    <i class="fa-solid fa-grid-2"></i><span>Servicios</span>
+  </a>
+  <a href="#galeria"   class="bnav-link" data-section="galeria">
+    <i class="fa-solid fa-images"></i><span>Galería</span>
+  </a>
+  <a href="#nosotros"  class="bnav-link" data-section="nosotros">
+    <i class="fa-solid fa-users"></i><span>Nosotros</span>
+  </a>
+  <a href="#contacto"  class="bnav-link" data-section="contacto">
+    <i class="fa-solid fa-phone"></i><span>Contacto</span>
+  </a>
+</nav>
 
 
-<!-- ============================================================
-     HERO
-============================================================ -->
-<section id="inicio" style="min-height:100vh;background-image:linear-gradient(to bottom right,rgba(17,25,40,0.9) 0%,rgba(26,35,50,0.78) 55%,rgba(17,25,40,0.88) 100%),url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1920&q=85&auto=format&fit=crop');background-size:cover;background-position:center;background-attachment:fixed;display:flex;align-items:center;position:relative;padding-top:5rem;">
-  <div style="position:absolute;bottom:-2px;left:0;right:0;height:100px;background:#ffffff;clip-path:polygon(0 60%,100% 0%,100% 100%,0% 100%);"></div>
+<!-- ============================================================  HERO  -->
+<section id="inicio" style="padding-top:5rem;">
+  <div style="position:absolute;bottom:-2px;left:0;right:0;height:90px;background:#fff;clip-path:polygon(0 65%,100% 0%,100% 100%,0% 100%);"></div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10">
     <div class="max-w-3xl" data-aos="fade-up" data-aos-duration="900">
 
       <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(200,169,81,0.12);border:1px solid rgba(200,169,81,0.35);border-radius:50px;padding:0.4rem 1rem;margin-bottom:1.5rem;">
         <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#c8a951;animation:pulse-dot 1.5s infinite;"></span>
-        <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:#c8a951;">Fabricación &amp; Instalación Profesional</span>
+        <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8a951;">Fabricación &amp; Instalación Profesional</span>
       </div>
       <style>@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.4}}</style>
 
-      <h1 style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(2.2rem,5vw,3.75rem);color:#ffffff;line-height:1.12;margin-bottom:1.5rem;">
+      <h1 style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.75rem);color:#fff;line-height:1.12;margin-bottom:1.25rem;">
         Transformamos espacios<br />
         <span style="color:#c8a951;">con vidrio y aluminio</span><br />
         de calidad
       </h1>
 
-      <p style="font-family:'Inter',sans-serif;font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,0.78);margin-bottom:2.5rem;font-weight:400;line-height:1.7;">
+      <p style="font-family:'Inter',sans-serif;font-size:clamp(0.95rem,2vw,1.15rem);color:rgba(255,255,255,0.78);margin-bottom:2.25rem;line-height:1.75;">
         Fabricación propia &nbsp;·&nbsp; Instalación profesional &nbsp;·&nbsp; Garantía incluida<br />
-        <span style="font-size:0.95rem;color:rgba(255,255,255,0.55);">Cubrimos toda la zona metropolitana · Cotización gratuita · Respuesta en 24h</span>
+        <span style="font-size:0.85rem;color:rgba(255,255,255,0.5);">Toda la zona metropolitana · Cotización gratuita · Respuesta en 24h</span>
       </p>
 
-      <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;" data-aos="fade-up" data-aos-delay="200">
-        <a href="#servicios" class="btn-gold">
-          <i class="fa-solid fa-grid-2"></i> Ver Servicios
-        </a>
-        <a href="#contacto" class="btn-outline">
-          <i class="fa-solid fa-phone"></i> Contactar Ahora
-        </a>
+      <div style="display:flex;flex-wrap:wrap;gap:0.875rem;margin-bottom:2.5rem;" data-aos="fade-up" data-aos-delay="200">
+        <a href="#servicios" class="btn-gold"><i class="fa-solid fa-grid-2"></i> Ver Servicios</a>
+        <a href="#contacto"  class="btn-outline"><i class="fa-solid fa-phone"></i> Contactar Ahora</a>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;" data-aos="fade-up" data-aos-delay="350">
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;" data-aos="fade-up" data-aos-delay="350">
         <span class="badge-trust"><i class="fa-solid fa-circle-check"></i> +500 proyectos</span>
         <span class="badge-trust"><i class="fa-solid fa-circle-check"></i> 10 años de experiencia</span>
         <span class="badge-trust"><i class="fa-solid fa-circle-check"></i> Garantía 2 años</span>
@@ -711,287 +479,255 @@
 </section>
 
 
-<!-- ============================================================
-     SERVICIOS
-============================================================ -->
-<section id="servicios" class="section-pad" style="background:#ffffff;">
+<!-- ============================================================  SERVICIOS  -->
+<section id="servicios" class="section-pad" style="background:#fff;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="text-center mb-16" data-aos="fade-up">
+    <div class="text-center mb-14" data-aos="fade-up">
       <span class="section-label">Lo que hacemos</span>
-      <h2 class="section-title text-4xl md:text-5xl mt-2">Nuestros Servicios</h2>
+      <h2 class="section-title mt-2" style="font-size:clamp(1.75rem,4vw,3rem);">Nuestros Servicios</h2>
       <span class="gold-line-center"></span>
-      <p style="font-family:'Inter',sans-serif;color:#6b7280;max-width:520px;margin:1.25rem auto 0;line-height:1.7;">
-        Desde ventanas hasta fachadas completas — fabricamos e instalamos con los más altos estándares de calidad.
+      <p style="font-family:'Inter',sans-serif;color:#6b7280;max-width:520px;margin:1.25rem auto 0;line-height:1.7;font-size:0.95rem;">
+        Desde ventanas hasta fachadas completas — fabricamos e instalamos con los más altos estándares.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
       <div class="service-card" data-aos="fade-up" data-aos-delay="0">
         <div class="service-icon"><i class="fa-solid fa-window-maximize"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.1rem;color:#1a2332;margin-bottom:0.6rem;">Ventanas y Puertas de Aluminio</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.875rem;color:#6b7280;line-height:1.7;">Sistemas corredizos, plegables y fijos. Aluminio de grado arquitectónico con sellado hermético y máximo aislamiento.</p>
-        <div style="margin-top:1.25rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.8rem;font-weight:600;font-family:'Inter',sans-serif;">
-          Ver detalles <i class="fa-solid fa-arrow-right text-xs"></i>
-        </div>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#1a2332;margin-bottom:0.5rem;">Ventanas y Puertas de Aluminio</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.7;">Sistemas corredizos, plegables y fijos. Aluminio de grado arquitectónico con sellado hermético y máximo aislamiento.</p>
+        <div style="margin-top:1rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.78rem;font-weight:600;">Ver detalles <i class="fa-solid fa-arrow-right" style="font-size:0.7rem;"></i></div>
       </div>
 
       <div class="service-card" data-aos="fade-up" data-aos-delay="80">
         <div class="service-icon"><i class="fa-solid fa-bath"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.1rem;color:#1a2332;margin-bottom:0.6rem;">Canceles de Baño</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.875rem;color:#6b7280;line-height:1.7;">Vidrio templado de 6 y 10mm, perfiles minimalistas. Diseños a medida que transforman tu baño en un espacio premium.</p>
-        <div style="margin-top:1.25rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.8rem;font-weight:600;font-family:'Inter',sans-serif;">
-          Ver detalles <i class="fa-solid fa-arrow-right text-xs"></i>
-        </div>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#1a2332;margin-bottom:0.5rem;">Canceles de Baño</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.7;">Vidrio templado 6 y 10mm, perfiles minimalistas. Diseños a medida que transforman tu baño en un espacio premium.</p>
+        <div style="margin-top:1rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.78rem;font-weight:600;">Ver detalles <i class="fa-solid fa-arrow-right" style="font-size:0.7rem;"></i></div>
       </div>
 
       <div class="service-card" data-aos="fade-up" data-aos-delay="160">
         <div class="service-icon"><i class="fa-solid fa-house-chimney"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.1rem;color:#1a2332;margin-bottom:0.6rem;">Domos y Techos de Vidrio</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.875rem;color:#6b7280;line-height:1.7;">Estructuras para patios, terrazas e invernaderos. Luz natural sin sacrificar seguridad ni confort térmico.</p>
-        <div style="margin-top:1.25rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.8rem;font-weight:600;font-family:'Inter',sans-serif;">
-          Ver detalles <i class="fa-solid fa-arrow-right text-xs"></i>
-        </div>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#1a2332;margin-bottom:0.5rem;">Domos y Techos de Vidrio</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.7;">Estructuras para patios, terrazas e invernaderos. Luz natural sin sacrificar seguridad ni confort térmico.</p>
+        <div style="margin-top:1rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.78rem;font-weight:600;">Ver detalles <i class="fa-solid fa-arrow-right" style="font-size:0.7rem;"></i></div>
       </div>
 
       <div class="service-card" data-aos="fade-up" data-aos-delay="0">
         <div class="service-icon"><i class="fa-solid fa-mirror"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.1rem;color:#1a2332;margin-bottom:0.6rem;">Lunas y Espejos</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.875rem;color:#6b7280;line-height:1.7;">Corte y pulido a medida. Espejos decorativos, bisagras y vitrinas. Entrega e instalación en todo México.</p>
-        <div style="margin-top:1.25rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.8rem;font-weight:600;font-family:'Inter',sans-serif;">
-          Ver detalles <i class="fa-solid fa-arrow-right text-xs"></i>
-        </div>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#1a2332;margin-bottom:0.5rem;">Lunas y Espejos</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.7;">Corte y pulido a medida. Espejos decorativos, bisagras y vitrinas. Entrega e instalación en todo México.</p>
+        <div style="margin-top:1rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.78rem;font-weight:600;">Ver detalles <i class="fa-solid fa-arrow-right" style="font-size:0.7rem;"></i></div>
       </div>
 
       <div class="service-card" data-aos="fade-up" data-aos-delay="80">
         <div class="service-icon"><i class="fa-solid fa-building"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.1rem;color:#1a2332;margin-bottom:0.6rem;">Fachadas de Aluminio</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.875rem;color:#6b7280;line-height:1.7;">Sistemas de muro cortina y fachadas ventiladas para proyectos comerciales e industriales de gran escala.</p>
-        <div style="margin-top:1.25rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.8rem;font-weight:600;font-family:'Inter',sans-serif;">
-          Ver detalles <i class="fa-solid fa-arrow-right text-xs"></i>
-        </div>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#1a2332;margin-bottom:0.5rem;">Fachadas de Aluminio</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.7;">Sistemas de muro cortina y fachadas ventiladas para proyectos comerciales e industriales de gran escala.</p>
+        <div style="margin-top:1rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.78rem;font-weight:600;">Ver detalles <i class="fa-solid fa-arrow-right" style="font-size:0.7rem;"></i></div>
       </div>
 
       <div class="service-card" data-aos="fade-up" data-aos-delay="160">
         <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.1rem;color:#1a2332;margin-bottom:0.6rem;">Vidrio Templado y Laminado</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.875rem;color:#6b7280;line-height:1.7;">Mayor resistencia y seguridad. Ideal para barandales, mesas, divisiones de oficina y aplicaciones industriales.</p>
-        <div style="margin-top:1.25rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.8rem;font-weight:600;font-family:'Inter',sans-serif;">
-          Ver detalles <i class="fa-solid fa-arrow-right text-xs"></i>
-        </div>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#1a2332;margin-bottom:0.5rem;">Vidrio Templado y Laminado</h3>
+        <p style="font-size:0.875rem;color:#6b7280;line-height:1.7;">Mayor resistencia y seguridad. Ideal para barandales, mesas, divisiones de oficina y aplicaciones industriales.</p>
+        <div style="margin-top:1rem;display:flex;align-items:center;gap:0.4rem;color:#c8a951;font-size:0.78rem;font-weight:600;">Ver detalles <i class="fa-solid fa-arrow-right" style="font-size:0.7rem;"></i></div>
       </div>
 
     </div>
 
-    <!-- Bottom CTA -->
-    <div class="text-center mt-12" data-aos="fade-up">
-      <p style="font-family:'Inter',sans-serif;color:#6b7280;margin-bottom:1rem;">¿Necesitas algo específico? Hacemos proyectos a medida.</p>
-      <a href="#contacto" class="btn-navy">
-        <i class="fa-solid fa-comments"></i> Hablar con un especialista
-      </a>
+    <div class="text-center mt-10" data-aos="fade-up">
+      <p style="color:#6b7280;margin-bottom:1rem;font-size:0.9rem;">¿Necesitas algo específico? Hacemos proyectos a medida.</p>
+      <a href="#contacto" class="btn-navy"><i class="fa-solid fa-comments"></i> Hablar con un especialista</a>
     </div>
 
   </div>
 </section>
 
 
-<!-- ============================================================
-     POR QUÉ ELEGIRNOS (USP)
-============================================================ -->
-<section id="nosotros" style="background:linear-gradient(135deg,#1a2332 0%,#111928 100%);padding:8rem 0;position:relative;clip-path:polygon(0 60px,100% 0,100% calc(100% - 60px),0 100%);">
+<!-- ============================================================  USP  -->
+<section id="nosotros" id="nosotros-usp" style="background:linear-gradient(135deg,#1a2332 0%,#111928 100%);position:relative;" class="section-pad">
+  <div style="position:absolute;top:-2px;left:0;right:0;height:60px;background:#fff;clip-path:polygon(0 0,100% 100%,0 100%);"></div>
+  <div style="position:absolute;bottom:-2px;left:0;right:0;height:60px;background:#f4f4f4;clip-path:polygon(100% 0,100% 100%,0 100%);"></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-    <div class="text-center mb-16" data-aos="fade-up">
+    <div class="text-center mb-14" data-aos="fade-up">
       <span style="font-family:'Montserrat',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#c8a951;">Nuestra diferencia</span>
-      <h2 style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);color:#ffffff;margin-top:0.5rem;line-height:1.15;">¿Por qué elegirnos?</h2>
+      <h2 style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(1.75rem,4vw,3rem);color:#fff;margin-top:0.5rem;">¿Por qué elegirnos?</h2>
       <span class="gold-line-center"></span>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
 
       <div class="usp-card" data-aos="fade-up" data-aos-delay="0">
         <div class="usp-icon-wrap"><i class="fa-solid fa-industry"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#ffffff;margin-bottom:0.6rem;">Fabricación Propia</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.7;">Sin intermediarios. Fabricamos en nuestro taller, lo que significa mejor precio y tiempos más cortos.</p>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem;color:#fff;margin-bottom:0.5rem;">Fabricación Propia</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.7;">Sin intermediarios. Mejor precio y tiempos más cortos.</p>
       </div>
 
       <div class="usp-card" data-aos="fade-up" data-aos-delay="100">
         <div class="usp-icon-wrap"><i class="fa-solid fa-user-gear"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#ffffff;margin-bottom:0.6rem;">Instalación Certificada</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.7;">Personal capacitado con más de 10 años de experiencia en proyectos residenciales, comerciales e industriales.</p>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem;color:#fff;margin-bottom:0.5rem;">Instalación Certificada</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.7;">Personal con más de 10 años en proyectos residenciales y comerciales.</p>
       </div>
 
       <div class="usp-card" data-aos="fade-up" data-aos-delay="200">
         <div class="usp-icon-wrap"><i class="fa-solid fa-gem"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#ffffff;margin-bottom:0.6rem;">Materiales de Calidad</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.7;">Aluminio de grado arquitectónico y vidrio certificado. Solo trabajamos con proveedores de primer nivel.</p>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem;color:#fff;margin-bottom:0.5rem;">Materiales de Calidad</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.7;">Aluminio de grado arquitectónico. Solo proveedores de primer nivel.</p>
       </div>
 
       <div class="usp-card" data-aos="fade-up" data-aos-delay="300">
         <div class="usp-icon-wrap"><i class="fa-solid fa-shield-check"></i></div>
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#ffffff;margin-bottom:0.6rem;">Garantía en Todo</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.7;">2 años de garantía en materiales y mano de obra. Tu inversión está protegida, sin letras pequeñas.</p>
+        <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem;color:#fff;margin-bottom:0.5rem;">Garantía en Todo</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.7;">2 años en materiales y mano de obra. Sin letras pequeñas.</p>
       </div>
 
     </div>
-
   </div>
 </section>
 
 
-<!-- ============================================================
-     GALERÍA
-============================================================ -->
-<section id="galeria" class="section-pad section-bg-light">
+<!-- ============================================================  GALERÍA  -->
+<section id="galeria" class="section-pad section-bg-light" style="padding-top:5rem;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="text-center mb-12" data-aos="fade-up">
+    <div class="text-center mb-10" data-aos="fade-up">
       <span class="section-label">Nuestro trabajo</span>
-      <h2 class="section-title text-4xl md:text-5xl mt-2">Proyectos Realizados</h2>
+      <h2 class="section-title mt-2" style="font-size:clamp(1.75rem,4vw,3rem);">Proyectos Realizados</h2>
       <span class="gold-line-center"></span>
-      <p style="font-family:'Inter',sans-serif;color:#6b7280;max-width:480px;margin:1.25rem auto 0;line-height:1.7;">Cada proyecto refleja nuestro compromiso con la calidad y la atención al detalle.</p>
     </div>
 
-    <!-- Filters -->
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin-bottom:2.5rem;" data-aos="fade-up">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin-bottom:2rem;" data-aos="fade-up">
       <button class="gallery-filter-btn active" data-filter="all">Todos</button>
       <button class="gallery-filter-btn" data-filter="residencial">Residencial</button>
       <button class="gallery-filter-btn" data-filter="comercial">Comercial</button>
       <button class="gallery-filter-btn" data-filter="industrial">Industrial</button>
     </div>
 
-    <!-- Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="gallery-grid">
+    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="gallery-grid">
 
       <div class="gallery-item fade-in" data-category="residencial" data-aos="fade-up" data-aos-delay="0">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80&auto=format&fit=crop" alt="Fachada residencial con ventanas de aluminio" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80&auto=format&fit=crop" alt="Fachada residencial" loading="lazy" />
         <div class="gallery-overlay">
           <div>
-            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.2rem 0.6rem;display:inline-block;margin-bottom:0.4rem;">Residencial</span>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;color:#fff;">Fachada con sistema de ventanas</p>
+            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.15rem 0.55rem;display:inline-block;margin-bottom:0.3rem;">Residencial</span>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;">Fachada con ventanas de aluminio</p>
           </div>
         </div>
       </div>
 
       <div class="gallery-item fade-in" data-category="comercial" data-aos="fade-up" data-aos-delay="80">
-        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80&auto=format&fit=crop" alt="Fachada comercial de vidrio" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80&auto=format&fit=crop" alt="Fachada comercial vidrio" loading="lazy" />
         <div class="gallery-overlay">
           <div>
-            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.2rem 0.6rem;display:inline-block;margin-bottom:0.4rem;">Comercial</span>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;color:#fff;">Muro cortina edificio corporativo</p>
+            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.15rem 0.55rem;display:inline-block;margin-bottom:0.3rem;">Comercial</span>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;">Muro cortina corporativo</p>
           </div>
         </div>
       </div>
 
       <div class="gallery-item fade-in" data-category="residencial" data-aos="fade-up" data-aos-delay="160">
-        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80&auto=format&fit=crop" alt="Cancel de baño vidrio templado" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80&auto=format&fit=crop" alt="Cancel baño vidrio" loading="lazy" />
         <div class="gallery-overlay">
           <div>
-            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.2rem 0.6rem;display:inline-block;margin-bottom:0.4rem;">Residencial</span>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;color:#fff;">Cancel de baño minimalista</p>
+            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.15rem 0.55rem;display:inline-block;margin-bottom:0.3rem;">Residencial</span>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;">Cancel de baño minimalista</p>
           </div>
         </div>
       </div>
 
       <div class="gallery-item fade-in" data-category="industrial" data-aos="fade-up" data-aos-delay="0">
-        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80&auto=format&fit=crop" alt="Estructura de aluminio industrial" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80&auto=format&fit=crop" alt="Domo industrial" loading="lazy" />
         <div class="gallery-overlay">
           <div>
-            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.2rem 0.6rem;display:inline-block;margin-bottom:0.4rem;">Industrial</span>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;color:#fff;">Techo de domo estructural</p>
+            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.15rem 0.55rem;display:inline-block;margin-bottom:0.3rem;">Industrial</span>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;">Techo domo estructural</p>
           </div>
         </div>
       </div>
 
       <div class="gallery-item fade-in" data-category="comercial" data-aos="fade-up" data-aos-delay="80">
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80&auto=format&fit=crop" alt="Divisiones de oficina vidrio" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80&auto=format&fit=crop" alt="Divisiones oficina" loading="lazy" />
         <div class="gallery-overlay">
           <div>
-            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.2rem 0.6rem;display:inline-block;margin-bottom:0.4rem;">Comercial</span>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;color:#fff;">Divisiones de vidrio oficinas</p>
+            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.15rem 0.55rem;display:inline-block;margin-bottom:0.3rem;">Comercial</span>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;">Divisiones de vidrio oficinas</p>
           </div>
         </div>
       </div>
 
       <div class="gallery-item fade-in" data-category="industrial" data-aos="fade-up" data-aos-delay="160">
-        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80&auto=format&fit=crop" alt="Barandal de vidrio templado" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80&auto=format&fit=crop" alt="Barandal vidrio templado" loading="lazy" />
         <div class="gallery-overlay">
           <div>
-            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.2rem 0.6rem;display:inline-block;margin-bottom:0.4rem;">Industrial</span>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;color:#fff;">Barandal vidrio templado 10mm</p>
+            <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:#c8a951;background:rgba(200,169,81,0.15);border:1px solid rgba(200,169,81,0.3);border-radius:20px;padding:0.15rem 0.55rem;display:inline-block;margin-bottom:0.3rem;">Industrial</span>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;">Barandal vidrio templado 10mm</p>
           </div>
         </div>
       </div>
 
     </div>
-
   </div>
 </section>
 
 
-<!-- ============================================================
-     TESTIMONIOS
-============================================================ -->
-<section id="testimonios" class="section-pad" style="background:#ffffff;">
+<!-- ============================================================  TESTIMONIOS  -->
+<section id="testimonios" class="section-pad" style="background:#fff;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="text-center mb-14" data-aos="fade-up">
+    <div class="text-center mb-12" data-aos="fade-up">
       <span class="section-label">Lo que dicen nuestros clientes</span>
-      <h2 class="section-title text-4xl md:text-5xl mt-2">Testimonios</h2>
+      <h2 class="section-title mt-2" style="font-size:clamp(1.75rem,4vw,3rem);">Testimonios</h2>
       <span class="gold-line-center"></span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
       <div class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
         <div class="quote-icon">&ldquo;</div>
-        <div style="display:flex;gap:2px;margin-bottom:1rem;">
+        <div style="display:flex;gap:2px;margin-bottom:0.875rem;">
           <i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i>
         </div>
-        <p style="font-family:'Inter',sans-serif;font-size:0.9rem;color:#4b5563;line-height:1.8;margin-bottom:1.5rem;font-style:italic;">
-          "Instalaron 12 ventanas de aluminio en mi residencia. La calidad es excelente y el equipo fue muy puntual. Ya les encargué la terraza con domo. 100% recomendados."
-        </p>
-        <div style="display:flex;align-items:center;gap:0.875rem;">
-          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1a2332,#243347);display:flex;align-items:center;justify-content:center;color:#c8a951;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;">RC</div>
+        <p style="font-size:0.875rem;color:#4b5563;line-height:1.8;margin-bottom:1.25rem;font-style:italic;">"Instalaron 12 ventanas de aluminio en mi residencia. La calidad es excelente y el equipo fue muy puntual. Ya les encargué la terraza con domo. 100% recomendados."</p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1a2332,#243347);display:flex;align-items:center;justify-content:center;color:#c8a951;font-family:'Montserrat',sans-serif;font-weight:700;flex-shrink:0;">RC</div>
           <div>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.9rem;color:#1a2332;">Roberto Castellanos</p>
-            <p style="font-family:'Inter',sans-serif;font-size:0.75rem;color:#9ca3af;">Guadalajara, Jalisco</p>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.875rem;color:#1a2332;">Roberto Castellanos</p>
+            <p style="font-size:0.75rem;color:#9ca3af;">Guadalajara, Jalisco</p>
           </div>
         </div>
       </div>
 
       <div class="testimonial-card" data-aos="fade-up" data-aos-delay="120">
         <div class="quote-icon">&ldquo;</div>
-        <div style="display:flex;gap:2px;margin-bottom:1rem;">
+        <div style="display:flex;gap:2px;margin-bottom:0.875rem;">
           <i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i>
         </div>
-        <p style="font-family:'Inter',sans-serif;font-size:0.9rem;color:#4b5563;line-height:1.8;margin-bottom:1.5rem;font-style:italic;">
-          "Como arquitecta trabajo con varios proveedores de vidrio, pero estos muchachos tienen los mejores precios por ser fabricantes directos. Calidad de primera y entregas a tiempo."
-        </p>
-        <div style="display:flex;align-items:center;gap:0.875rem;">
-          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#c8a951,#d9bf7a);display:flex;align-items:center;justify-content:center;color:#1a2332;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;">MV</div>
+        <p style="font-size:0.875rem;color:#4b5563;line-height:1.8;margin-bottom:1.25rem;font-style:italic;">"Como arquitecta trabajo con varios proveedores, pero estos tienen los mejores precios por ser fabricantes directos. Calidad de primera y entregas a tiempo."</p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#c8a951,#d9bf7a);display:flex;align-items:center;justify-content:center;color:#1a2332;font-family:'Montserrat',sans-serif;font-weight:700;flex-shrink:0;">MV</div>
           <div>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.9rem;color:#1a2332;">Mariana Velázquez</p>
-            <p style="font-family:'Inter',sans-serif;font-size:0.75rem;color:#9ca3af;">Ciudad de México, CDMX</p>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.875rem;color:#1a2332;">Mariana Velázquez</p>
+            <p style="font-size:0.75rem;color:#9ca3af;">Ciudad de México, CDMX</p>
           </div>
         </div>
       </div>
 
       <div class="testimonial-card" data-aos="fade-up" data-aos-delay="240">
         <div class="quote-icon">&ldquo;</div>
-        <div style="display:flex;gap:2px;margin-bottom:1rem;">
+        <div style="display:flex;gap:2px;margin-bottom:0.875rem;">
           <i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i>
         </div>
-        <p style="font-family:'Inter',sans-serif;font-size:0.9rem;color:#4b5563;line-height:1.8;margin-bottom:1.5rem;font-style:italic;">
-          "Remodelamos la fachada completa de nuestro local comercial. El resultado superó todas las expectativas. El servicio postventa es excelente — vinieron de inmediato cuando tuvimos un detalle."
-        </p>
-        <div style="display:flex;align-items:center;gap:0.875rem;">
-          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1a2332,#243347);display:flex;align-items:center;justify-content:center;color:#c8a951;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;">JO</div>
+        <p style="font-size:0.875rem;color:#4b5563;line-height:1.8;margin-bottom:1.25rem;font-style:italic;">"Remodelamos la fachada de nuestro local. El resultado superó todas las expectativas. El servicio postventa es excelente — vinieron de inmediato ante cualquier detalle."</p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1a2332,#243347);display:flex;align-items:center;justify-content:center;color:#c8a951;font-family:'Montserrat',sans-serif;font-weight:700;flex-shrink:0;">JO</div>
           <div>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.9rem;color:#1a2332;">Jorge Ortega</p>
-            <p style="font-family:'Inter',sans-serif;font-size:0.75rem;color:#9ca3af;">Monterrey, Nuevo León</p>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.875rem;color:#1a2332;">Jorge Ortega</p>
+            <p style="font-size:0.75rem;color:#9ca3af;">Monterrey, Nuevo León</p>
           </div>
         </div>
       </div>
@@ -1001,68 +737,58 @@
 </section>
 
 
-<!-- ============================================================
-     ESTADÍSTICAS
-============================================================ -->
-<section id="stats" class="section-pad" style="background:linear-gradient(135deg,rgba(26,35,50,0.97) 0%,rgba(17,25,40,0.97) 100%);position:relative;">
-  <div style="position:absolute;inset:0;background-image:radial-gradient(circle at 25% 50%,rgba(200,169,81,0.06) 0%,transparent 60%),radial-gradient(circle at 75% 50%,rgba(200,169,81,0.04) 0%,transparent 60%);pointer-events:none;"></div>
-
+<!-- ============================================================  ESTADÍSTICAS  -->
+<section id="stats" class="section-pad" style="background:linear-gradient(135deg,rgba(26,35,50,0.97),rgba(17,25,40,0.97));position:relative;">
+  <div style="position:absolute;inset:0;background-image:radial-gradient(circle at 25% 50%,rgba(200,169,81,0.06),transparent 60%),radial-gradient(circle at 75% 50%,rgba(200,169,81,0.04),transparent 60%);pointer-events:none;"></div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-    <div class="text-center mb-14" data-aos="fade-up">
+    <div class="text-center mb-12" data-aos="fade-up">
       <span style="font-family:'Montserrat',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#c8a951;">Números que hablan por sí solos</span>
-      <h2 style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);color:#ffffff;margin-top:0.5rem;">Nuestra trayectoria</h2>
+      <h2 style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(1.75rem,4vw,3rem);color:#fff;margin-top:0.5rem;">Nuestra trayectoria</h2>
       <span class="gold-line-center"></span>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center" id="stats-grid">
-
       <div data-aos="fade-up" data-aos-delay="0">
         <span class="stat-number" data-target="500" data-prefix="+" data-suffix="">0</span>
-        <p style="font-family:'Inter',sans-serif;font-weight:500;font-size:0.85rem;color:rgba(255,255,255,0.6);margin-top:0.5rem;letter-spacing:0.03em;">Proyectos Completados</p>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.55);margin-top:0.4rem;letter-spacing:0.03em;">Proyectos Completados</p>
       </div>
-
       <div data-aos="fade-up" data-aos-delay="100">
         <span class="stat-number" data-target="10" data-prefix="+" data-suffix="">0</span>
-        <p style="font-family:'Inter',sans-serif;font-weight:500;font-size:0.85rem;color:rgba(255,255,255,0.6);margin-top:0.5rem;letter-spacing:0.03em;">Años de Experiencia</p>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.55);margin-top:0.4rem;letter-spacing:0.03em;">Años de Experiencia</p>
       </div>
-
       <div data-aos="fade-up" data-aos-delay="200">
         <span class="stat-number" data-target="98" data-prefix="" data-suffix="%">0</span>
-        <p style="font-family:'Inter',sans-serif;font-weight:500;font-size:0.85rem;color:rgba(255,255,255,0.6);margin-top:0.5rem;letter-spacing:0.03em;">Clientes Satisfechos</p>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.55);margin-top:0.4rem;letter-spacing:0.03em;">Clientes Satisfechos</p>
       </div>
-
       <div data-aos="fade-up" data-aos-delay="300">
         <span class="stat-number" data-target="48" data-prefix="" data-suffix="h">0</span>
-        <p style="font-family:'Inter',sans-serif;font-weight:500;font-size:0.85rem;color:rgba(255,255,255,0.6);margin-top:0.5rem;letter-spacing:0.03em;">Tiempo de Respuesta</p>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.55);margin-top:0.4rem;letter-spacing:0.03em;">Tiempo de Respuesta</p>
       </div>
-
     </div>
 
   </div>
 </section>
 
 
-<!-- ============================================================
-     CONTACTO
-============================================================ -->
-<section id="contacto" class="section-pad" style="background:#f4f4f4;">
+<!-- ============================================================  CONTACTO  -->
+<section id="contacto" class="section-pad section-bg-light">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="text-center mb-14" data-aos="fade-up">
+    <div class="text-center mb-12" data-aos="fade-up">
       <span class="section-label">Estamos para ayudarte</span>
-      <h2 class="section-title text-4xl md:text-5xl mt-2">Solicita tu Cotización</h2>
+      <h2 class="section-title mt-2" style="font-size:clamp(1.75rem,4vw,3rem);">Solicita tu Cotización</h2>
       <span class="gold-line-center"></span>
-      <p style="font-family:'Inter',sans-serif;color:#6b7280;max-width:500px;margin:1.25rem auto 0;line-height:1.7;">Sin compromiso · Respuesta en 24h · Cotización gratuita</p>
+      <p style="color:#6b7280;max-width:480px;margin:1.25rem auto 0;line-height:1.7;font-size:0.9rem;">Sin compromiso · Respuesta en 24h · Cotización gratuita</p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
 
       <!-- Form -->
       <div class="lg:col-span-3" data-aos="fade-right">
-        <div style="background:#ffffff;border-radius:20px;padding:2.5rem;box-shadow:0 8px 40px rgba(26,35,50,0.08);">
+        <div style="background:#fff;border-radius:20px;padding:2rem sm:p-10;box-shadow:0 8px 40px rgba(26,35,50,0.08);" class="p-6 sm:p-10">
           <form id="contact-form" novalidate>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div class="form-group">
                 <label class="form-label">Nombre completo *</label>
                 <input type="text" class="form-input" id="f-name" placeholder="Ej. Juan García" />
@@ -1074,12 +800,12 @@
                 <span class="error-msg" id="err-phone">Por favor ingresa tu teléfono.</span>
               </div>
             </div>
-            <div class="form-group mb-5">
+            <div class="form-group mb-4">
               <label class="form-label">Correo electrónico *</label>
               <input type="email" class="form-input" id="f-email" placeholder="tu@correo.com" />
               <span class="error-msg" id="err-email">Por favor ingresa un correo válido.</span>
             </div>
-            <div class="form-group mb-5">
+            <div class="form-group mb-4">
               <label class="form-label">Servicio de interés *</label>
               <select class="form-input" id="f-service" style="cursor:pointer;">
                 <option value="">Selecciona un servicio...</option>
@@ -1093,19 +819,19 @@
               </select>
               <span class="error-msg" id="err-service">Por favor selecciona un servicio.</span>
             </div>
-            <div class="form-group mb-6">
+            <div class="form-group mb-5">
               <label class="form-label">Mensaje</label>
-              <textarea class="form-input" id="f-msg" rows="4" placeholder="Cuéntanos sobre tu proyecto, dimensiones aproximadas, ubicación..." style="resize:vertical;min-height:100px;"></textarea>
+              <textarea class="form-input" id="f-msg" rows="4" placeholder="Cuéntanos sobre tu proyecto, dimensiones, ubicación..." style="resize:vertical;min-height:90px;"></textarea>
             </div>
             <div class="success-msg" id="success-msg">
               <i class="fa-solid fa-circle-check" style="color:#16a34a;margin-right:0.5rem;"></i>
-              ¡Mensaje enviado! Nos pondremos en contacto contigo en menos de 24 horas.
+              ¡Mensaje enviado! Te contactamos en menos de 24 horas.
             </div>
-            <button type="submit" class="btn-gold w-full justify-center" style="width:100%;margin-top:0.5rem;font-size:1rem;padding:1rem 2rem;">
+            <button type="submit" class="btn-gold" style="width:100%;justify-content:center;margin-top:0.5rem;font-size:0.95rem;padding:1rem 2rem;">
               <i class="fa-solid fa-paper-plane"></i> Enviar Cotización
             </button>
-            <p style="font-family:'Inter',sans-serif;font-size:0.75rem;color:#9ca3af;text-align:center;margin-top:0.75rem;">
-              <i class="fa-solid fa-lock" style="margin-right:0.25rem;"></i> Tus datos están seguros. No los compartiremos con nadie.
+            <p style="font-size:0.72rem;color:#9ca3af;text-align:center;margin-top:0.625rem;">
+              <i class="fa-solid fa-lock" style="margin-right:0.25rem;"></i> Tus datos están seguros y no los compartiremos.
             </p>
           </form>
         </div>
@@ -1113,55 +839,50 @@
 
       <!-- Contact Info -->
       <div class="lg:col-span-2" data-aos="fade-left">
-        <div style="background:#1a2332;border-radius:20px;padding:2.5rem;">
-          <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.25rem;color:#ffffff;margin-bottom:0.5rem;">Contáctanos directamente</h3>
-          <p style="font-family:'Inter',sans-serif;font-size:0.85rem;color:rgba(255,255,255,0.55);margin-bottom:1.5rem;">Estamos disponibles para atenderte de inmediato.</p>
+        <div style="background:#1a2332;border-radius:20px;padding:2rem;">
+          <h3 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.2rem;color:#fff;margin-bottom:0.4rem;">Contáctanos directamente</h3>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-bottom:1.25rem;">Atención inmediata por WhatsApp.</p>
 
           <div class="contact-info-item">
             <div class="icon-wrap"><i class="fa-solid fa-phone"></i></div>
             <div>
-              <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:0.2rem;">Teléfono / WhatsApp</p>
-              <p style="font-family:'Inter',sans-serif;color:#ffffff;font-size:0.9rem;">+52 55 1234 5678</p>
-              <p style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.5);font-size:0.75rem;">Respuesta inmediata por WhatsApp</p>
+              <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:0.15rem;">Teléfono / WhatsApp</p>
+              <p style="color:#fff;font-size:0.875rem;">+52 55 1234 5678</p>
+              <p style="font-size:0.75rem;color:rgba(255,255,255,0.45);">Respuesta inmediata por WhatsApp</p>
             </div>
           </div>
-
           <div class="contact-info-item">
             <div class="icon-wrap"><i class="fa-solid fa-envelope"></i></div>
             <div>
-              <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:0.2rem;">Correo Electrónico</p>
-              <p style="font-family:'Inter',sans-serif;color:#ffffff;font-size:0.9rem;">contacto@vidriosyaluminios.mx</p>
+              <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:0.15rem;">Correo Electrónico</p>
+              <p style="color:#fff;font-size:0.875rem;">contacto@vidriosyaluminios.mx</p>
             </div>
           </div>
-
           <div class="contact-info-item">
             <div class="icon-wrap"><i class="fa-solid fa-location-dot"></i></div>
             <div>
-              <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:0.2rem;">Dirección</p>
-              <p style="font-family:'Inter',sans-serif;color:#ffffff;font-size:0.9rem;">Av. Industrial #247, Col. Valle Verde</p>
-              <p style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.5);font-size:0.8rem;">Ecatepec, Estado de México, 55000</p>
+              <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:0.15rem;">Dirección</p>
+              <p style="color:#fff;font-size:0.875rem;">Av. Industrial #247, Col. Valle Verde</p>
+              <p style="font-size:0.75rem;color:rgba(255,255,255,0.45);">Ecatepec, Estado de México, 55000</p>
             </div>
           </div>
-
           <div class="contact-info-item">
             <div class="icon-wrap"><i class="fa-solid fa-clock"></i></div>
             <div>
-              <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:0.2rem;">Horario de Atención</p>
-              <p style="font-family:'Inter',sans-serif;color:#ffffff;font-size:0.875rem;">Lun – Vie: 8:00am – 6:00pm</p>
-              <p style="font-family:'Inter',sans-serif;color:rgba(255,255,255,0.5);font-size:0.8rem;">Sábado: 9:00am – 2:00pm</p>
+              <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:0.15rem;">Horario</p>
+              <p style="color:#fff;font-size:0.875rem;">Lun – Vie: 8:00 am – 6:00 pm</p>
+              <p style="font-size:0.75rem;color:rgba(255,255,255,0.45);">Sábado: 9:00 am – 2:00 pm</p>
             </div>
           </div>
 
-          <!-- Social -->
-          <div style="margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid rgba(255,255,255,0.1);">
-            <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:1rem;">Síguenos en redes</p>
-            <div style="display:flex;gap:0.75rem;">
+          <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);">
+            <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:0.875rem;">Síguenos</p>
+            <div style="display:flex;gap:0.6rem;">
               <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
               <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
               <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -1170,38 +891,32 @@
 </section>
 
 
-<!-- ============================================================
-     FOOTER
-============================================================ -->
+<!-- ============================================================  FOOTER  -->
 <footer id="footer" style="background:#111928;color:rgba(255,255,255,0.65);">
   <div style="background:linear-gradient(90deg,rgba(200,169,81,0.08),transparent 50%,rgba(200,169,81,0.04));border-top:1px solid rgba(200,169,81,0.15);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
-        <!-- Brand -->
-        <div class="lg:col-span-1">
-          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
-            <div style="width:40px;height:40px;background:linear-gradient(135deg,#c8a951,#d9bf7a);border-radius:10px;display:flex;align-items:center;justify-content:center;">
-              <i class="fa-solid fa-layer-group" style="color:#1a2332;font-size:1rem;"></i>
+        <div class="col-span-2 lg:col-span-1">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.875rem;">
+            <div style="width:38px;height:38px;background:linear-gradient(135deg,#c8a951,#d9bf7a);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="fa-solid fa-layer-group" style="color:#1a2332;font-size:0.95rem;"></i>
             </div>
             <div>
-              <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:0.95rem;color:#ffffff;display:block;line-height:1.1;">Vidrios & Aluminios</span>
-              <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.65rem;color:#c8a951;letter-spacing:0.15em;text-transform:uppercase;">Premium</span>
+              <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:0.9rem;color:#fff;display:block;line-height:1.1;">Vidrios &amp; Aluminios</span>
+              <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.6rem;color:#c8a951;letter-spacing:0.15em;text-transform:uppercase;">Premium</span>
             </div>
           </div>
-          <p style="font-family:'Inter',sans-serif;font-size:0.85rem;line-height:1.75;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">
-            Fabricación e instalación de vidrio y aluminio de alta calidad. Más de 10 años transformando espacios en la zona metropolitana.
-          </p>
-          <div style="display:flex;gap:0.6rem;">
+          <p style="font-size:0.82rem;line-height:1.75;color:rgba(255,255,255,0.45);margin-bottom:1.25rem;">Fabricación e instalación de vidrio y aluminio de alta calidad. +10 años en la zona metropolitana.</p>
+          <div style="display:flex;gap:0.5rem;">
             <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
             <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
             <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
           </div>
         </div>
 
-        <!-- Services -->
         <div>
-          <h4 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;color:#ffffff;margin-bottom:1rem;">Servicios</h4>
+          <h4 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:#fff;margin-bottom:0.875rem;">Servicios</h4>
           <a href="#servicios" class="footer-link">Ventanas y Puertas</a>
           <a href="#servicios" class="footer-link">Canceles de Baño</a>
           <a href="#servicios" class="footer-link">Domos y Techos</a>
@@ -1210,31 +925,28 @@
           <a href="#servicios" class="footer-link">Vidrio Templado</a>
         </div>
 
-        <!-- Links -->
         <div>
-          <h4 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;color:#ffffff;margin-bottom:1rem;">Empresa</h4>
+          <h4 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:#fff;margin-bottom:0.875rem;">Empresa</h4>
           <a href="#nosotros" class="footer-link">Quiénes somos</a>
-          <a href="#galeria" class="footer-link">Proyectos</a>
+          <a href="#galeria"  class="footer-link">Proyectos</a>
           <a href="#testimonios" class="footer-link">Testimonios</a>
           <a href="#contacto" class="footer-link">Solicitar cotización</a>
-          <a href="#contacto" class="footer-link">Trabaja con nosotros</a>
         </div>
 
-        <!-- Contact -->
         <div>
-          <h4 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;color:#ffffff;margin-bottom:1rem;">Contacto</h4>
-          <div style="display:flex;flex-direction:column;gap:0.8rem;">
-            <div style="display:flex;align-items:flex-start;gap:0.7rem;">
-              <i class="fa-solid fa-phone" style="color:#c8a951;margin-top:0.15rem;font-size:0.8rem;"></i>
-              <span style="font-size:0.85rem;">+52 55 1234 5678</span>
+          <h4 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:#fff;margin-bottom:0.875rem;">Contacto</h4>
+          <div style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+              <i class="fa-solid fa-phone" style="color:#c8a951;margin-top:0.15rem;font-size:0.75rem;flex-shrink:0;"></i>
+              <span style="font-size:0.82rem;">+52 55 1234 5678</span>
             </div>
-            <div style="display:flex;align-items:flex-start;gap:0.7rem;">
-              <i class="fa-solid fa-envelope" style="color:#c8a951;margin-top:0.15rem;font-size:0.8rem;"></i>
-              <span style="font-size:0.85rem;">contacto@vidriosyaluminios.mx</span>
+            <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+              <i class="fa-solid fa-envelope" style="color:#c8a951;margin-top:0.15rem;font-size:0.75rem;flex-shrink:0;"></i>
+              <span style="font-size:0.82rem;">contacto@vidriosyaluminios.mx</span>
             </div>
-            <div style="display:flex;align-items:flex-start;gap:0.7rem;">
-              <i class="fa-solid fa-location-dot" style="color:#c8a951;margin-top:0.15rem;font-size:0.8rem;"></i>
-              <span style="font-size:0.85rem;">Av. Industrial #247, Ecatepec, EDOMEX</span>
+            <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+              <i class="fa-solid fa-location-dot" style="color:#c8a951;margin-top:0.15rem;font-size:0.75rem;flex-shrink:0;"></i>
+              <span style="font-size:0.82rem;">Av. Industrial #247, Ecatepec, EDOMEX</span>
             </div>
           </div>
         </div>
@@ -1243,23 +955,16 @@
     </div>
   </div>
 
-  <!-- Bottom bar -->
   <div style="border-top:1px solid rgba(255,255,255,0.06);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-      <p style="font-family:'Inter',sans-serif;font-size:0.78rem;color:rgba(255,255,255,0.35);">
-        &copy; 2025 Vidrios &amp; Aluminios Premium. Todos los derechos reservados.
-      </p>
-      <p style="font-family:'Inter',sans-serif;font-size:0.78rem;color:rgba(255,255,255,0.25);">
-        Vidrio templado · Canceles de baño · Ventanas de aluminio · México
-      </p>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.3);">&copy; 2025 Vidrios &amp; Aluminios Premium. Todos los derechos reservados.</p>
+      <p style="font-size:0.72rem;color:rgba(255,255,255,0.2);">Vidrio templado · Canceles · Ventanas de aluminio · México</p>
     </div>
   </div>
 </footer>
 
 
-<!-- ============================================================
-     FLOATING BUTTONS
-============================================================ -->
+<!-- ============================================================  FLOATING ELEMENTS  -->
 <a id="whatsapp-float" href="https://wa.me/5215512345678?text=Hola%2C%20me%20interesa%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp">
   <i class="fa-brands fa-whatsapp"></i>
 </a>
@@ -1269,91 +974,64 @@
 </a>
 
 
-<!-- ============================================================
-     SCRIPTS
-============================================================ -->
+<!-- ============================================================  SCRIPTS  -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script>
-// ===== AOS Init =====
-AOS.init({
-  once: true,
-  offset: 60,
-  easing: 'ease-out-cubic',
-  duration: 800,
-});
+AOS.init({ once: true, offset: 50, easing: 'ease-out-cubic', duration: 750 });
 
-// ===== NAVBAR STICKY =====
+// ---- NAVBAR STICKY ----
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 80) {
-    navbar.classList.add('scrolled');
-    navbar.classList.remove('not-scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-    navbar.classList.add('not-scrolled');
-  }
-
-  // Scroll-to-top visibility
-  const scrollTop = document.getElementById('scroll-top');
-  scrollTop.classList.toggle('visible', window.scrollY > 400);
-}, { passive: true });
-
-// ===== HAMBURGER MENU =====
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobile-menu');
-const mobileClose = document.getElementById('mobile-close');
-
-function openMenu() {
-  hamburger.classList.add('open');
-  mobileMenu.classList.add('open');
-  document.body.style.overflow = 'hidden';
+function updateNav() {
+  const s = window.scrollY > 80;
+  navbar.classList.toggle('scrolled', s);
+  navbar.classList.toggle('not-scrolled', !s);
+  document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400);
 }
-function closeMenu() {
-  hamburger.classList.remove('open');
-  mobileMenu.classList.remove('open');
-  document.body.style.overflow = '';
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+// ---- BOTTOM NAV: highlight active section ----
+const sections = ['inicio','servicios','galeria','nosotros','contacto'];
+const bnavLinks = document.querySelectorAll('.bnav-link');
+
+function updateBottomNav() {
+  const scrollY = window.scrollY + 100;
+  let active = 'inicio';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) active = id;
+  });
+  bnavLinks.forEach(a => {
+    a.classList.toggle('active', a.dataset.section === active);
+  });
 }
+window.addEventListener('scroll', updateBottomNav, { passive: true });
+updateBottomNav();
 
-hamburger.addEventListener('click', () => {
-  mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
-});
-mobileClose.addEventListener('click', closeMenu);
-
-// Close mobile menu on link click
-document.querySelectorAll('.mobile-link, #mobile-menu .btn-gold').forEach(link => {
-  link.addEventListener('click', closeMenu);
-});
-
-// ===== SMOOTH SCROLL WITH NAVBAR OFFSET =====
-const navbarHeight = 72;
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const href = this.getAttribute('href');
+// ---- SMOOTH SCROLL ----
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
     if (href === '#') return;
     const target = document.querySelector(href);
     if (!target) return;
     e.preventDefault();
-    const offset = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+    const offset = target.getBoundingClientRect().top + window.pageYOffset - 70;
     window.scrollTo({ top: offset, behavior: 'smooth' });
   });
 });
 
-// ===== GALLERY FILTERS =====
-const filterBtns = document.querySelectorAll('.gallery-filter-btn');
-const galleryItems = document.querySelectorAll('.gallery-item');
-
-filterBtns.forEach(btn => {
+// ---- GALLERY FILTERS ----
+document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     const filter = btn.dataset.filter;
-
-    galleryItems.forEach(item => {
-      const cat = item.dataset.category;
-      if (filter === 'all' || cat === filter) {
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      const show = filter === 'all' || item.dataset.category === filter;
+      if (show) {
         item.classList.remove('hidden');
-        item.classList.remove('fade-in');
-        void item.offsetWidth; // reflow
+        void item.offsetWidth;
         item.classList.add('fade-in');
       } else {
         item.classList.add('hidden');
@@ -1363,91 +1041,66 @@ filterBtns.forEach(btn => {
   });
 });
 
-// ===== ANIMATED COUNTERS =====
+// ---- COUNTERS ----
 let countersStarted = false;
-
 function animateCounter(el) {
   const target = parseInt(el.dataset.target);
   const prefix = el.dataset.prefix || '';
   const suffix = el.dataset.suffix || '';
-  const duration = 1800;
   const start = performance.now();
-
-  function step(now) {
-    const elapsed = now - start;
-    const progress = Math.min(elapsed / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-    const value = Math.floor(eased * target);
-    el.textContent = prefix + value.toLocaleString() + suffix;
-    if (progress < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
+  const dur = 1800;
+  (function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.floor(eased * target).toLocaleString() + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
 }
-
-const statsSection = document.getElementById('stats-grid');
-const statsObserver = new IntersectionObserver(entries => {
+new IntersectionObserver(entries => {
   if (entries[0].isIntersecting && !countersStarted) {
     countersStarted = true;
-    document.querySelectorAll('.stat-number').forEach(el => animateCounter(el));
+    document.querySelectorAll('.stat-number').forEach(animateCounter);
   }
-}, { threshold: 0.3 });
-statsObserver.observe(statsSection);
+}, { threshold: 0.3 }).observe(document.getElementById('stats-grid'));
 
-// ===== FORM VALIDATION =====
+// ---- FORM VALIDATION ----
 const form = document.getElementById('contact-form');
 const successMsg = document.getElementById('success-msg');
-
-function validateEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function showError(input, errId) {
-  input.classList.add('error');
-  document.getElementById(errId).classList.add('show');
-}
-function clearError(input, errId) {
-  input.classList.remove('error');
-  document.getElementById(errId).classList.remove('show');
-}
-
-// Real-time clearing
+function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
 ['f-name','f-phone','f-email','f-service'].forEach(id => {
-  const input = document.getElementById(id);
-  input.addEventListener('input', () => {
-    input.classList.remove('error');
-    const errMap = { 'f-name': 'err-name', 'f-phone': 'err-phone', 'f-email': 'err-email', 'f-service': 'err-service' };
+  const errMap = { 'f-name':'err-name','f-phone':'err-phone','f-email':'err-email','f-service':'err-service' };
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    el.classList.remove('error');
     document.getElementById(errMap[id]).classList.remove('show');
   });
 });
-
-form.addEventListener('submit', function(e) {
+form.addEventListener('submit', e => {
   e.preventDefault();
   let valid = true;
-
-  const name = document.getElementById('f-name');
-  const phone = document.getElementById('f-phone');
-  const email = document.getElementById('f-email');
-  const service = document.getElementById('f-service');
-
-  if (!name.value.trim()) { showError(name, 'err-name'); valid = false; } else clearError(name, 'err-name');
-  if (!phone.value.trim()) { showError(phone, 'err-phone'); valid = false; } else clearError(phone, 'err-phone');
-  if (!email.value.trim() || !validateEmail(email.value)) { showError(email, 'err-email'); valid = false; } else clearError(email, 'err-email');
-  if (!service.value) { showError(service, 'err-service'); valid = false; } else clearError(service, 'err-service');
-
-  if (valid) {
-    // Simulate send
-    const btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Enviando...';
-
-    setTimeout(() => {
-      form.reset();
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar Cotización';
-      successMsg.classList.add('show');
-      setTimeout(() => successMsg.classList.remove('show'), 6000);
-    }, 1400);
-  }
+  const checks = [
+    [document.getElementById('f-name'),    v => v.trim(), 'err-name'],
+    [document.getElementById('f-phone'),   v => v.trim(), 'err-phone'],
+    [document.getElementById('f-email'),   v => validateEmail(v), 'err-email'],
+    [document.getElementById('f-service'), v => v, 'err-service'],
+  ];
+  checks.forEach(([el, test, errId]) => {
+    const ok = test(el.value);
+    el.classList.toggle('error', !ok);
+    document.getElementById(errId).classList.toggle('show', !ok);
+    if (!ok) valid = false;
+  });
+  if (!valid) return;
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Enviando...';
+  setTimeout(() => {
+    form.reset();
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar Cotización';
+    successMsg.classList.add('show');
+    setTimeout(() => successMsg.classList.remove('show'), 6000);
+  }, 1400);
 });
 </script>
 
